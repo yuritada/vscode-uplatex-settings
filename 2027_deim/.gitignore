@@ -1,0 +1,3 @@
+# 番号を振った版の PDF は残す (親の .gitignore は *.pdf を無視する)
+!versions/*/*.pdf
+versions/.tmp.*
