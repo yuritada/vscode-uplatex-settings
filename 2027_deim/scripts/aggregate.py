@@ -262,6 +262,16 @@ S["paired_call0"] = {   # 同じ祖先 (同じ系統番号の E040 の個体群)
 S["paired_caller"] = {f"{a}>{b}": paired(S["probe"][a]["caller_frac"]["values"], S["probe"][b]["caller_frac"]["values"]) for a, b in (("E102", "E103"), ("E096xx", "E097xx"))}
 pop = {k: S["calib"][k]["pop_late"]["values"] for k in S["calib"]}
 S["time"] = {"frac_records_pop_ge_2900_E104": cap, "mean_lifetime_steps_E104": desc(tm), "turnovers_100k": desc([1e5 / x for x in tm])}
+# 6.2 節: 大小の獲物の呼び分けの較正 (F072。a = 本体、b = 種類の入力を消した対照)。値は call0_large - call0_small の 最後 10% - 最初 10%
+S["F072"] = {}
+for k, d in (("a", "F072a_big40m150"), ("b", "F072b_big40m150_notype")):
+    ch = []
+    for f in sorted(glob.glob(f"{ROOT}/runs/calib_G4/{d}/brain/p*s0/timeseries.npz")):
+        z = np.load(f); x = z["call0_large"] - z["call0_small"]; x = x[np.isfinite(x)]; n = max(1, len(x) // 10)
+        ch.append(float(x[-n:].mean() - x[:n].mean()))
+    S["F072"][k] = {"change": ch, "mean": float(np.mean(ch)), "n_pos": int(sum(c > 0 for c in ch)), "n_ge_0.10": int(sum(c >= 0.10 for c in ch))}
+
+
 def clean(o):
     """NaN / inf は JSON にないので null にする (E038・E039 の必要性の試験など、その指標がない段)。"""
     if isinstance(o, dict): return {k: clean(v) for k, v in o.items()}

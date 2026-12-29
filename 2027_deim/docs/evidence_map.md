@@ -93,6 +93,7 @@
 | 5.5 目印の割合 | 平均0.31 | `benefit.F056a_silenced.share_mean` | F056a | ○ |
 | 6.1 平均寿命 | 約270 step | `time.mean_lifetime_steps_E104` | E104 result.json | ○ |
 | 7 上限付近の期間 | 約23\% | `time.frac_records_pop_ge_2900_E104` | E104 | ○ |
+| 6.2 呼び分けの較正 | 平均$+0.045$、対照$-0.017$、8/8 で正、0.10 以上 1/8 | `F072.a / F072.b` | F072 (runs/calib_G4/F072a_big40m150, F072b_big40m150_notype)。延長 F072x は進行中で、含めていない | ○ |
 
 ## 既存の記録と違う点
 
