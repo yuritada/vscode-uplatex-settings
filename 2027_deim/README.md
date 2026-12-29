@@ -4,7 +4,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| `main.tex`, `reference.bib` | 本文と参考文献 (引用した 38 件だけ) |
+| `main.tex`, `reference.bib` | 本文と参考文献 (引用したものだけ) |
 | `deimj.cls` | 2027 公式テンプレートのもの (変更なし) |
 | `versions/1-n/` | 番号を振った版 (`deim2027_1-n.pdf` / `.tex` と、ビルドに要るもの一式)。後から書き換えない |
 | `VERSIONS.md` | 版の一覧 (ID、日時、変更内容) |
@@ -14,6 +14,8 @@
 | `docs/literature.md` | 引用文献の記録 (URL、DOI、確認日、読んだ範囲、引用箇所) |
 | `docs/deim2027_rules.md` | 投稿規定の要点、2026 との差分、適合の確認 |
 | `docs/open_issues.md` | 未確認事項と提出までの作業 |
+| `docs/literature_summary/literature_summary.pdf` | 手元の PDF 36 件の要約集 (31 ページ)。元は同じ場所の `.tex` |
+| `docs/citation_check.md` | 原稿の引用と PDF の照合の結果 |
 | `docs/research/` | 文献・規定の調査の全文 |
 | `literature_pdf/` | 取得した文献の PDF (著作物なので Git に入れない) |
 
@@ -43,6 +45,8 @@ tlmgr install uptex uplatex platex platex-tools jsclasses japanese-otf ptex-font
 ```
 
 `.devcontainer/` (昨年の環境) でもエンジンは同じだが、この原稿では試していない。
+
+要約集は `docs/literature_summary/` で `latexmk` し、`.build/` の PDF を同じ場所に写す。
 
 ## 数値と図の作り直し
 

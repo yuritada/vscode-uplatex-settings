@@ -1,3 +1,5 @@
 # 番号を振った版の PDF は残す (親の .gitignore は *.pdf を無視する)
 !versions/*/*.pdf
 versions/.tmp.*
+# 自分で書いた要約集 (文献の PDF そのものは literature_pdf/ にあり、無視される)
+!docs/literature_summary/literature_summary.pdf

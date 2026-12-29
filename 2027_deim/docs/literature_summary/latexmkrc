@@ -1,0 +1,7 @@
+# 公式テンプレート (deim_uplatex.zip) の設定に、出力先だけを加えたもの
+$latex = 'uplatex -interaction=nonstopmode -halt-on-error %O %S';
+$bibtex = 'upbibtex %O %B';
+$dvipdf = 'dvipdfmx %O -o %D %S';
+$makeindex = 'mendex %O -o %D %S';
+$pdf_mode = 3;
+$out_dir = '.build';
